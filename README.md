@@ -1,122 +1,229 @@
-# Project State Management with OpenClaw - Complete Setup Package
+# Event-Driven Project Management Hub with OpenClaw
+
+## 🎯 What This Is
+
+An **automated project management system** that monitors your GitHub repo, syncs to Notion boards, and lets your team interact via Discord, CLI, or voice. No more manual Kanban updates!
+
+## 🏗️ System Architecture
+
+```
+GitHub (commits/PRs/issues)
+         ↓ (monitored)
+PostgreSQL Database (Supabase) - Single source of truth
+         ↓ (syncs)
+Notion Kanban Boards (auto-updated)
+
+Interact via:
+├─ Discord bot (@ProjectBot status)
+├─ OpenClaw CLI (openclaw tui)
+└─ Audio responses (ElevenLabs voice)
+```
 
 ## 📦 What's Included
 
-This package contains everything your team needs to set up an event-driven project state management system using OpenClaw.
+### Core Files
+1. **ACTION_ITEMS.md** - ⭐ START HERE! Quick list of what to set up NOW
+2. **SETUP_CHECKLIST.md** - Detailed step-by-step setup guide
+3. **IMPLEMENTATION_PLAN.md** - Full architecture and technical details
+4. **project-state-schema-v2.sql** - Database schema (run in Supabase)
+5. **project_state_manager.py** - Python helper script (existing)
 
-### Files in This Package
+### Documentation (Reference)
+6. **TEAM_OPENCLAW_SETUP.md** - Original setup guide (basic version)
+7. **COMMAND_EXAMPLES.md** - Example queries for daily use
+8. **ARCHITECTURE.md** - Original architecture doc
+9. **openclaw-system-prompt.md** - AI assistant customization
 
-1. **TEAM_OPENCLAW_SETUP.md** - Complete setup guide for your entire team
-2. **QUICK_START_CHECKLIST.md** - Step-by-step checklist for each team member
-3. **ARCHITECTURE.md** - System architecture and how everything fits together
-4. **COMMAND_EXAMPLES.md** - Copy-paste examples for daily usage
-5. **project-state-schema.sql** - PostgreSQL database schema
-6. **project_state_manager.py** - Python helper script for database operations
-7. **openclaw-system-prompt.md** - Optional AI assistant customization
+### Scripts (To Be Created)
+10. `github_monitor.py` - Monitors GitHub for events
+11. `notion_sync.py` - Syncs database to Notion
+12. `discord_bot.py` - Discord bot for team interaction
+13. `elevenlabs_audio.py` - Audio message generation
 
 ## 🎯 What Problem Does This Solve?
 
-Your team currently has:
-- **Notion** for meeting notes and planning
-- **Docusaurus** for technical documentation
-- **Google Drive** for shared files
-- **GitHub** for code and issues
+**The Problem:** Manual project tracking is tedious and gets out of sync
+- Kanban boards need constant manual updates
+- Team doesn't know what others are working on
+- Decisions get lost in chat history
+- Blockers aren't visible until standup
+- No link between code and project status
 
-**The problem**: Multiple sources of truth → confusion about project state
+**The Solution:** Automated event-driven project management
+- **GitHub → Database:** Commits/PRs automatically logged
+- **Database → Notion:** Kanban boards auto-update
+- **Discord/CLI:** Ask "what's the status?" anytime
+- **Voice:** Get audio summaries via ElevenLabs
+- **History:** Full context preserved forever
 
-**The solution**: Add OpenClaw + PostgreSQL as a project state layer that:
-- Tracks progress automatically via natural conversation
-- Captures decisions with full reasoning
-- Logs blockers with severity levels
-- Links git commits to project events
-- Generates daily standup summaries
-- Provides natural language queries: "What happened this week?"
+## 🚀 What It Does
 
-## 🚀 Quick Start for Your Team
+### Automatic GitHub Monitoring
+Every commit, PR, issue → automatically logged to database → synced to Notion → posted to Discord
 
-### Phase 1: Team Setup (30 minutes, do together)
+### Multiple Interfaces
+- **Discord:** `@ProjectBot what's our status?`
+- **CLI:** `openclaw tui` → Ask questions naturally
+- **Notion:** View/edit Kanban boards (auto-synced)
+- **Voice:** Audio responses for standups
 
-1. **One person** creates a Supabase account (free tier)
-2. Create database called `project_state`
-3. Run `project-state-schema.sql` in Supabase SQL Editor
-4. **One person** creates GitHub repository
-5. Add all team members as collaborators
-6. Share DATABASE_URL with team securely
+### Smart Features
+- Blocker tracking with severity levels
+- Decision logging with full reasoning
+- Automatic standup summaries
+- Git commit ↔ project event linking
+- Natural language queries
 
-### Phase 2: Individual Setup (30-45 minutes per person)
+## 🚀 Quick Start
 
-Each team member follows **QUICK_START_CHECKLIST.md**:
-1. Install Node.js, PostgreSQL client, GitHub CLI
-2. Install OpenClaw: `npm install -g openclaw@latest`
-3. Run onboarding with OpenRouter API key
-4. Configure database connection in `~/.openclaw/.env`
-5. Test: `openclaw tui` → ask "What's the project status?"
+### Step 1: Read ACTION_ITEMS.md
+**⭐ START HERE!** This file tells you exactly what to set up:
+- Supabase database
+- Notion board & integration
+- Discord bot
+- API keys (GitHub, OpenRouter, ElevenLabs)
 
-### Phase 3: Start Using It (ongoing)
+### Step 2: Follow SETUP_CHECKLIST.md
+Detailed step-by-step instructions for each service with screenshots and verification steps.
 
-Everyone opens OpenClaw TUI and starts talking naturally:
-- "Finished the login page"
-- "Blocked on API key from Sarah"
-- "Decided to use PostgreSQL because our data is relational"
-- "What's our project status?"
-- "Generate daily standup summary"
+### Step 3: Let Me Code
+Once you've completed the setup checklist, tell me and I'll create:
+- GitHub monitoring script
+- Notion sync script  
+- Discord bot
+- Audio integration
+- Automation workflows
+
+### Step 4: Run & Test
+Start the system and watch it work:
+```bash
+# Start monitoring
+python github_monitor.py &
+
+# Start Discord bot
+python discord_bot.py &
+
+# Test via CLI
+openclaw tui
+> "What's the project status?"
+
+# Test via Discord
+@ProjectBot status
+```
 
 ## 📚 Documentation Structure
 
-### For Team Leaders / Setup Coordinators
-Start here:
-1. **TEAM_OPENCLAW_SETUP.md** - Understand the full system
-2. **ARCHITECTURE.md** - See how components interact
-3. **QUICK_START_CHECKLIST.md** - Guide for team setup session
+### For Setup Team / Coordinators
+Read in this order:
+1. **ACTION_ITEMS.md** ⭐ - What to do RIGHT NOW
+2. **SETUP_CHECKLIST.md** - Detailed setup steps
+3. **IMPLEMENTATION_PLAN.md** - Full technical architecture
 
-### For Individual Team Members
-Start here:
-1. **QUICK_START_CHECKLIST.md** - Your personal setup steps
-2. **COMMAND_EXAMPLES.md** - What to say to OpenClaw
-3. **TEAM_OPENCLAW_SETUP.md** - Reference for deeper questions
+### For Team Members
+Read in this order:
+1. **ACTION_ITEMS.md** - Your personal setup tasks
+2. **COMMAND_EXAMPLES.md** - How to use the system daily
+3. **SETUP_CHECKLIST.md** - Reference for troubleshooting
 
-### For Developers / Technical Deep Dive
-1. **ARCHITECTURE.md** - System design and data flow
-2. **project_state_manager.py** - Python API documentation
-3. **project-state-schema.sql** - Database structure
-4. **openclaw-system-prompt.md** - AI assistant behavior
+### For Developers
+Read in this order:
+1. **IMPLEMENTATION_PLAN.md** - System architecture
+2. **project-state-schema-v2.sql** - Database structure
+3. **project_state_manager.py** - Python API reference
 
-## 🎓 How This Helps Your Software Class
+## 💡 Example Workflows
 
-### Before OpenClaw
-- Manual Kanban updates (time-consuming, often forgotten)
-- Lost context: "Why did we choose X?" → dig through Slack history
-- Blockers invisible until standup
-- No link between commits and project progress
-- Standup prep = 15 minutes of everyone reviewing their work
+### Workflow 1: Developer Pushes Code
+```
+Developer: git push origin main
+         ↓
+GitHub: New commit detected
+         ↓
+github_monitor.py: Logs to database
+         ↓
+notion_sync.py: Updates Kanban card
+         ↓
+discord_bot.py: Posts to #project-updates
+         ↓
+Team sees: "Sarah pushed commit abc1234 - feat: add login page"
+```
 
-### After OpenClaw
-- Automatic progress tracking via natural conversation
-- Full decision history with reasoning: "Why did we choose X?" → instant answer
-- Blockers logged immediately with severity
-- Git commits automatically linked to events
-- Standup prep = 30 seconds: "Generate standup summary"
+### Workflow 2: Team Member Asks Question
+```
+Team member in Discord: @ProjectBot what's the status?
+         ↓
+Discord bot queries database
+         ↓
+Generates summary:
+  - Recent commits
+  - Open blockers
+  - Recent decisions
+         ↓
+Posts formatted response
+         ↓
+(Optional) React with 🔊 → Audio response via ElevenLabs
+```
 
-### Time Savings
-- **Daily**: Save 5-10 minutes per person (no manual tracking)
-- **Standups**: Save 10-15 minutes (auto-generated summaries)
-- **Decision recovery**: Save 30+ minutes (no more Slack archaeology)
-- **Weekly estimate**: **2-3 hours saved per person**
+### Workflow 3: Blocker Alert
+```
+Developer: openclaw tui → "Blocked on API key"
+         ↓
+Logs to database as high-severity blocker
+         ↓
+Creates Notion card in "Blocked" column
+         ↓
+Discord bot posts to #blockers: "@team New blocker: Waiting for API key"
+         ↓
+Team lead sees notification → Helps unblock
+```
+
+### Workflow 4: Daily Standup
+```
+Morning: Automated cron job runs
+         ↓
+Queries database for last 24 hours activity
+         ↓
+Generates standup summary:
+  - What each person completed
+  - Open blockers
+  - Decisions made
+         ↓
+Posts to Discord #standups channel
+         ↓
+(Optional) ElevenLabs reads summary in voice channel
+```
 
 ## 🔧 Technical Requirements
 
-### Required (Everyone)
-- Node.js 22+
-- PostgreSQL client (for connection testing)
-- GitHub CLI
-- Python 3.8+ with `psycopg2-binary`
-- OpenClaw installed via npm
-- OpenRouter API key (your hackathon provides this!)
+### Services (Free Tiers Available)
+- **Supabase** - PostgreSQL database hosting
+- **Notion** - Kanban board visualization
+- **Discord** - Team communication & bot interface
+- **GitHub** - Code repository (you already have this)
+- **OpenRouter** - AI model access
+- **ElevenLabs** - Text-to-speech (optional)
 
-### Optional (Team-wide)
-- Supabase account (recommended for database hosting)
-- Discord/Telegram bot (for team notifications)
-- Shared password manager (for credential sharing)
+### Software (Per Team Member)
+- **Node.js 22+** - For OpenClaw
+- **Python 3.8+** - For integration scripts
+- **PostgreSQL client** - For testing (optional)
+- **GitHub CLI** - For authentication
+- **OpenClaw** - Via npm
+
+### Python Packages
+```bash
+pip install psycopg2-binary requests python-dotenv PyGithub notion-client discord.py elevenlabs
+```
+
+### API Keys Needed
+1. Supabase connection string (DATABASE_URL)
+2. GitHub personal access token
+3. Notion integration token + database ID
+4. Discord bot token + server/channel IDs
+5. OpenRouter API key
+6. ElevenLabs API key + voice ID (optional)
+
+**See ACTION_ITEMS.md for how to get each of these!**
 
 ## 💡 Key Concepts
 
