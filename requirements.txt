@@ -1,0 +1,25 @@
+"""
+Requirements file for OpenClaw Project Management System
+
+Install all dependencies with:
+    pip install -r requirements.txt
+"""
+
+# Database
+psycopg2-binary>=2.9.9
+
+# GitHub integration
+PyGithub>=2.1.1
+
+# Notion integration
+notion-client>=2.2.1
+
+# Discord bot
+discord.py>=2.3.2
+
+# Audio generation (optional)
+elevenlabs>=0.2.27
+
+# Utilities
+python-dotenv>=1.0.0
+requests>=2.31.0
